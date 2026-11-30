@@ -39,6 +39,10 @@ window.LIENS = {
   fiche_gauchers_en:   "https://payhip.com/b/mi5Lh",
   fiche_crayon:        "https://payhip.com/b/whXR2",
 
+  cartes_voeux:        "https://payhip.com/b/D0Jh2",
+  carte_voeux_enfant:  "https://payhip.com/b/6YI7W",
+  thank_you_en:        "https://payhip.com/b/mOAv6",
+
   // Packs
   pack_ecriture:       "https://payhip.com/b/S0Mqy",
   pack_enfants:        "https://payhip.com/b/IeGXJ",
