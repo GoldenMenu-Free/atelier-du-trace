@@ -46,6 +46,8 @@ window.LIENS = {
   livre_fr:            "https://www.amazon.fr/dp/B0HT7D22FM",
   livre_en:            "https://www.amazon.com/dp/B0HTBYQ749",
 
+  c2_tablette:         "https://payhip.com/b/0qTCl",
+
   // Packs
   pack_ecriture:       "https://payhip.com/b/S0Mqy",
   pack_enfants:        "https://payhip.com/b/IeGXJ",

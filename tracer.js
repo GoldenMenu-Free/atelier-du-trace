@@ -44,7 +44,7 @@
     ctx.fillStyle = "#ffffff"; ctx.fillRect(0, 0, cv.width, cv.height);
     guides();
     drawModel(ctx, "#c3ccda");
-    ctx.lineCap = "round"; ctx.lineJoin = "round"; ctx.strokeStyle = "#1f2a44"; ctx.lineWidth = U * 0.16;
+    ctx.lineCap = "round"; ctx.lineJoin = "round"; ctx.strokeStyle = "#1f2a44"; ctx.lineWidth = U * 0.13;
     for (const s of strokes) { ctx.beginPath(); s.forEach((p, i) => i ? ctx.lineTo(p[0], p[1]) : ctx.moveTo(p[0], p[1])); ctx.stroke(); }
   }
   function pos(e) { const r = cv.getBoundingClientRect(); return [(e.clientX - r.left) * dpr, (e.clientY - r.top) * dpr]; }
@@ -59,12 +59,12 @@
   }
   function score() {
     if (!strokes.length) { out.textContent = L.empty; return; }
-    const tol = U * 0.32;
+    const tol = U * 0.17;
     const model = mask(c => drawModel(c, "#000"));
     const zone = mask(c => drawModel(c, "#000", tol * 2));
-    const ink = mask(c => { c.lineCap = "round"; c.lineJoin = "round"; c.strokeStyle = "#000"; c.lineWidth = U * 0.16;
+    const ink = mask(c => { c.lineCap = "round"; c.lineJoin = "round"; c.strokeStyle = "#000"; c.lineWidth = U * 0.13;
       for (const s of strokes) { c.beginPath(); s.forEach((p, i) => i ? c.lineTo(p[0], p[1]) : c.moveTo(p[0], p[1])); c.stroke(); } });
-    const wide = mask(c => { c.lineCap = "round"; c.lineJoin = "round"; c.strokeStyle = "#000"; c.lineWidth = U * 0.16 + tol * 2;
+    const wide = mask(c => { c.lineCap = "round"; c.lineJoin = "round"; c.strokeStyle = "#000"; c.lineWidth = U * 0.13 + tol * 2;
       for (const s of strokes) { c.beginPath(); s.forEach((p, i) => i ? c.lineTo(p[0], p[1]) : c.moveTo(p[0], p[1])); c.stroke(); } });
     let mT = 0, mC = 0, iT = 0, iIn = 0;
     for (let i = 3; i < model.length; i += 16) {
@@ -72,8 +72,8 @@
       if (ink[i] > 128) { iT++; if (zone[i] > 128) iIn++; }
     }
     const cover = mT ? mC / mT : 0, prec = iT ? iIn / iT : 0;
-    const s = Math.round(100 * (0.6 * cover + 0.4 * prec));
-    out.innerHTML = `<b>${s} / 100</b> ${s >= 85 ? L.great : s >= 65 ? L.good : L.again}`;
+    const s = Math.round(100 * Math.pow(cover * prec, 0.85));
+    out.innerHTML = `<b>${s} / 100</b> ${s >= 80 ? L.great : s >= 60 ? L.good : L.again}`;
   }
   function fill() {
     pick.innerHTML = "";
