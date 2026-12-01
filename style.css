@@ -213,3 +213,22 @@ html{scroll-behavior:smooth}
   .grid.feat>.card:first-child .body p{font-size:1rem}
 }
 @media (prefers-reduced-motion:reduce){.card img{transition:none}.card:hover img{transform:none}}
+
+/* bandeau fin « Bien tenir son crayon » */
+.slim{display:flex;align-items:center;gap:1.1rem;background:#fff7e6;border-radius:18px;padding:.7rem 1.1rem;margin:1.2rem 0 .4rem}
+.slim-ic{width:5.2rem;flex:none}.slim-ic svg{width:100%;height:auto;display:block}
+.slim p{margin:0;display:flex;flex-direction:column;flex:1;line-height:1.35}.slim p strong{font-size:1.02rem}.slim p span{color:var(--muted);font-size:.9rem}
+.slim-btn{flex:none;padding:.48rem 1.05rem;border-radius:999px;background:#c48a12;color:#fff;text-decoration:none;font-weight:600;font-size:.88rem;white-space:nowrap}
+.slim-btn:hover{filter:brightness(1.1)}
+@media (max-width:40rem){.slim{flex-wrap:wrap}.slim-ic{width:4rem}.slim-btn{width:100%;text-align:center}}
+@media (prefers-color-scheme:dark){.slim{background:#2a2414}}
+
+/* ressources gratuites */
+.res-grid{display:grid;gap:1.1rem;grid-template-columns:repeat(auto-fill,minmax(14rem,1fr))}
+.res{display:flex;flex-direction:column;gap:.3rem;text-decoration:none;color:var(--ink)}
+.res img{border-radius:16px;background:var(--field);transition:transform .25s ease,box-shadow .25s ease}
+.res:hover img{transform:translateY(-4px);box-shadow:0 14px 28px rgba(31,42,68,.12)}
+.res b{margin-top:.55rem;font-size:1.02rem}.res span{color:var(--muted);font-size:.92rem;line-height:1.45}
+.res em{font-style:normal;font-weight:600;color:var(--sage);font-size:.92rem;margin-top:.2rem;text-decoration:underline;text-underline-offset:3px}
+.res-nl{margin:1.2rem 0 0}
+@media (prefers-reduced-motion:reduce){.res img{transition:none}.res:hover img{transform:none}}
