@@ -187,3 +187,29 @@ html{scroll-behavior:smooth}
 .tone-red{--tone:#b8433a}.tone-sage{--tone:#2f6f5e}.tone-blue{--tone:#3b6ea5}.tone-peach{--tone:#e07a3f}.tone-ink{--tone:#1f2a44}.tone-gold{--tone:#c48a12}
 @media (prefers-color-scheme:dark){.tone-ink{--tone:#a7b2c6}}
 .sh{scroll-margin-top:8.5rem}
+
+/* cartes produits : l’objet posé sur la table, sans boîte autour */
+.card{background:transparent;border:0;border-radius:0;box-shadow:none;overflow:visible}
+.card.pack{border:0}
+.card img{border-radius:18px;transition:transform .25s ease,box-shadow .25s ease}
+.card:hover img{transform:translateY(-4px);box-shadow:0 14px 28px rgba(31,42,68,.12)}
+.card .body{padding:.95rem .15rem 0;gap:.35rem}
+.card h3{font-size:1.08rem;line-height:1.35;margin:.1rem 0 0}
+.card .body p{font-size:.93rem}
+.tag,.tag.peach,.tag.blue,.tag.gold{background:none!important;padding:0;border-radius:0;font-weight:600;font-size:.8rem}
+.card .meta{padding-top:.8rem}
+.card .price{font-size:1.05rem;font-variant-numeric:tabular-nums}
+.card .btn{background:transparent;color:var(--ink);border:1.5px solid var(--ink);padding:.42rem .95rem;font-weight:600;transition:background .15s,color .15s}
+.card .btn:hover{background:var(--ink);color:var(--paper)}
+@media (prefers-color-scheme:dark){.card .btn{color:var(--ink);border-color:var(--ink)}.card .btn:hover{color:var(--paper)}}
+
+/* produit vedette : la première carte d’une sélection, en grand */
+@media (min-width:52rem){
+  .grid.feat{grid-template-columns:repeat(4,1fr)}
+  .grid.feat>.card:first-child{grid-column:span 2;display:grid;grid-template-columns:1.5fr 1fr;gap:1.4rem;align-items:center;background:var(--field);border-radius:22px;padding:.9rem}
+  .grid.feat>.card:first-child img{border-radius:14px}
+  .grid.feat>.card:first-child .body{padding:0 .4rem 0 0}
+  .grid.feat>.card:first-child h3{font-size:1.45rem;line-height:1.25}
+  .grid.feat>.card:first-child .body p{font-size:1rem}
+}
+@media (prefers-reduced-motion:reduce){.card img{transition:none}.card:hover img{transform:none}}
