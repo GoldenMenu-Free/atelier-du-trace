@@ -232,3 +232,16 @@ html{scroll-behavior:smooth}
 .res em{font-style:normal;font-weight:600;color:var(--sage);font-size:.92rem;margin-top:.2rem;text-decoration:underline;text-underline-offset:3px}
 .res-nl{margin:1.2rem 0 0}
 @media (prefers-reduced-motion:reduce){.res img{transition:none}.res:hover img{transform:none}}
+
+/* outil de tracé en ligne */
+.tracer{margin:1.5rem 0;max-width:900px}
+.tr-sets{display:flex;gap:.5rem;flex-wrap:wrap;margin-bottom:.7rem}
+.tr-set{border:0;border-radius:999px;padding:.45rem 1rem;background:var(--field);color:var(--ink);font:600 .9rem var(--font);cursor:pointer}
+.tr-set.on{background:var(--ink);color:var(--paper)}
+.tr-pick{display:flex;gap:.35rem;overflow-x:auto;padding:.2rem 0 .7rem;scrollbar-width:thin}
+.tr-item{flex:none;min-width:2.8rem;height:3.4rem;padding:0 .6rem .55rem;border-radius:12px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);font-size:1.2rem;line-height:1;cursor:pointer;overflow:hidden}
+.tr-item.on{border-color:var(--sage);background:var(--sage-l)}
+.tracer canvas{display:block;width:100%;border-radius:18px;border:1.5px solid var(--line);touch-action:none;cursor:crosshair;background:#fff}
+.tr-actions{display:flex;gap:.6rem;flex-wrap:wrap;margin-top:.9rem}
+.tr-actions .btn{padding:.6rem 1.2rem;font-size:.95rem;cursor:pointer;font-family:var(--font)}
+.tr-score{min-height:1.6rem;margin:.8rem 0 0;font-size:1.05rem}.tr-score b{font-size:1.25rem;margin-right:.4rem;color:var(--sage)}
