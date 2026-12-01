@@ -161,3 +161,14 @@ table.t td{border-bottom:1px solid var(--line);padding:.45rem .6rem}
 .guide-list{padding-left:1.2rem;line-height:1.7}
 @media (max-width:760px){.crayon-band{grid-template-columns:1fr;padding:1.3rem}}
 @media (prefers-color-scheme:dark){.crayon-band{background:#2a2414;border-color:#8a6a1a}}
+.quick{position:sticky;top:3.9rem;z-index:4;display:flex;gap:.5rem;overflow-x:auto;white-space:nowrap;padding:.7rem .2rem;margin:1.2rem 0 .5rem;background:color-mix(in srgb,var(--paper) 94%,transparent);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);scrollbar-width:none}
+.quick::-webkit-scrollbar{display:none}
+.quick a{flex:none;padding:.45rem .95rem;border-radius:999px;border:1px solid var(--line);background:#fff;color:var(--ink);text-decoration:none;font-size:.92rem;font-weight:500}
+.quick a:hover{border-color:var(--sage);color:var(--sage)}
+.quick a.hl{background:#b8433a;border-color:#b8433a;color:#fff}
+@media (prefers-color-scheme:dark){.quick a{background:transparent}}
+@media (max-width:40rem){.quick{top:0}}
+h2[id],section[id]{scroll-margin-top:8.5rem}
+h2 .more{font-size:.95rem;font-weight:500;margin-left:.6rem;text-decoration:none;color:var(--sage)}
+html{scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
