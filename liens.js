@@ -43,6 +43,9 @@ window.LIENS = {
   carte_voeux_enfant:  "https://payhip.com/b/6YI7W",
   thank_you_en:        "https://payhip.com/b/mOAv6",
 
+  livre_fr:            "https://www.amazon.fr/dp/B0HT7D22FM",
+  livre_en:            "https://www.amazon.com/dp/B0HTBYQ749",
+
   // Packs
   pack_ecriture:       "https://payhip.com/b/S0Mqy",
   pack_enfants:        "https://payhip.com/b/IeGXJ",
