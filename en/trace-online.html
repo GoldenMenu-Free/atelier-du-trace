@@ -36,17 +36,18 @@
 <p class="kicker" style="margin-top:2.5rem">Free, on tablet, phone or computer</p>
 <h1>Trace online</h1>
 <p class="lead" style="max-width:46rem">Pick a letter, trace it with your finger or a stylus over the gray model, then check your tracing. Letters follow traditional US cursive.</p>
-<div id="tracer" class="tracer" data-font="'Playwrite US Trad'" data-xh="0.5" data-asc="2" data-desc="1"
+<div id="tracer" class="tracer" data-paths="TRACE_PATHS_EN" data-font="'Playwrite US Trad'" data-xh="0.5" data-asc="2" data-desc="1"
   data-sets='{"Lowercase": ["a", "b", "c", "d", "e", "f", "g", "h", "i", "j", "k", "l", "m", "n", "o", "p", "q", "r", "s", "t", "u", "v", "w", "x", "y", "z"], "Capitals": ["A", "B", "C", "D", "E", "F", "G", "H", "I", "J", "K", "L", "M", "N", "O", "P", "Q", "R", "S", "T", "U", "V", "W", "X", "Y", "Z"], "Words": ["hello", "thank you", "love", "cat", "dog", "school"]}' data-i18n='{"empty": "Trace the letter over the gray model first.", "great": "Excellent, your stroke follows the model closely.", "good": "Good! One more try for more precision.", "again": "Stay closer to the gray model, and take your time."}'>
   <div class="tr-sets"><button type="button" class="tr-set on" data-set="Lowercase">Lowercase</button><button type="button" class="tr-set" data-set="Capitals">Capitals</button><button type="button" class="tr-set" data-set="Words">Words</button></div>
   <div class="tr-pick"></div>
   <canvas aria-label="Tracing area"></canvas>
-  <div class="tr-actions"><button type="button" class="btn alt tr-clear">Clear</button><button type="button" class="btn tr-check">Check my tracing</button><button type="button" class="btn alt tr-next">Next</button></div>
+  <p class="tr-note" hidden>The stroke animation is coming soon for this set.</p>
+  <div class="tr-actions"><button type="button" class="btn alt tr-replay">Watch again</button><button type="button" class="btn alt tr-clear">Clear</button><button type="button" class="btn tr-check">Check my tracing</button><button type="button" class="btn alt tr-next">Next</button></div>
   <p class="tr-score" aria-live="polite"></p>
 </div>
 <p class="muted" style="margin-top:1rem">Nothing is saved: your tracing stays on your device. For complete practice, with copying and writing from memory, see <a href="index.html#handwriting">our handwriting workbooks</a>.</p>
 </main>
-<script src="../tracer.js?v=3" defer></script>
+<script src="../tracer.js?v=5" defer></script>
 <footer class="site"><div class="wrap cols">
   <div><strong>The Tracing Studio</strong><p>Handwriting and drawing workbooks for adults, pre-writing and dot-to-dot pages for kids, printable at home.</p></div>
   <div><strong>Shop</strong><ul>

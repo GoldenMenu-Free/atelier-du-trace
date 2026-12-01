@@ -36,18 +36,20 @@
 <main id="contenu" class="wrap">
 <p class="kicker" style="margin-top:2.5rem">Gratuit, sur tablette, téléphone ou ordinateur</p>
 <h1>Tracer en ligne</h1>
-<p class="lead" style="max-width:46rem">Choisissez une lettre, tracez-la au doigt ou au stylet sur le modèle gris, puis vérifiez votre tracé. Les lettres suivent la police Marelle de l’Éducation nationale.</p>
-<div id="tracer" class="tracer" data-font="Marelle" data-xh="0.48" data-asc="3" data-desc="2"
-  data-sets='{"Minuscules": ["a", "b", "c", "d", "e", "f", "g", "h", "i", "j", "k", "l", "m", "n", "o", "p", "q", "r", "s", "t", "u", "v", "w", "x", "y", "z"], "Majuscules": ["A", "B", "C", "D", "E", "F", "G", "H", "I", "J", "K", "L", "M", "N", "O", "P", "Q", "R", "S", "T", "U", "V", "W", "X", "Y", "Z"], "Mots": ["bonjour", "merci", "école", "maman", "papa", "été", "Noël"]}' data-i18n='{"empty": "Tracez d’abord la lettre sur le modèle gris.", "great": "Excellent, votre tracé suit très bien le modèle.", "good": "Bien ! Encore un essai pour gagner en précision.", "again": "Repassez plus près du modèle gris, sans vous presser."}'>
+<p class="lead" style="max-width:46rem">Choisissez une lettre ou un mot : le geste s’écrit d’abord sous vos yeux, dans le bon sens. Tracez-le ensuite au doigt ou au stylet sur le modèle gris, puis vérifiez votre tracé. Les lettres suivent la police Marelle de l’Éducation nationale.</p>
+<div id="tracer" class="tracer" data-paths="TRACE_PATHS_FR" data-font="Marelle" data-xh="0.48" data-asc="3" data-desc="2"
+  data-sets='{"Minuscules": ["a", "b", "c", "d", "e", "f", "g", "h", "i", "j", "k", "l", "m", "n", "o", "p", "q", "r", "s", "t", "u", "v", "w", "x", "y", "z"], "Majuscules": ["A", "B", "C", "D", "E", "F", "G", "H", "I", "J", "K", "L", "M", "N", "O", "P", "Q", "R", "S", "T", "U", "V", "W", "X", "Y", "Z"], "Mots": ["bonjour", "merci", "école", "maman", "papa", "été", "sapin"]}' data-i18n='{"empty": "Tracez d’abord la lettre sur le modèle gris.", "great": "Excellent, votre tracé suit très bien le modèle.", "good": "Bien ! Encore un essai pour gagner en précision.", "again": "Repassez plus près du modèle gris, sans vous presser."}'>
   <div class="tr-sets"><button type="button" class="tr-set on" data-set="Minuscules">Minuscules</button><button type="button" class="tr-set" data-set="Majuscules">Majuscules</button><button type="button" class="tr-set" data-set="Mots">Mots</button></div>
   <div class="tr-pick"></div>
   <canvas aria-label="Zone de tracé"></canvas>
-  <div class="tr-actions"><button type="button" class="btn alt tr-clear">Effacer</button><button type="button" class="btn tr-check">Vérifier mon tracé</button><button type="button" class="btn alt tr-next">Lettre suivante</button></div>
+  <p class="tr-note" hidden>L’animation du geste existe pour les minuscules et les mots ; elle arrive bientôt pour les majuscules.</p>
+  <div class="tr-actions"><button type="button" class="btn alt tr-replay">Revoir le geste</button><button type="button" class="btn alt tr-clear">Effacer</button><button type="button" class="btn tr-check">Vérifier mon tracé</button><button type="button" class="btn alt tr-next">Lettre suivante</button></div>
   <p class="tr-score" aria-live="polite"></p>
 </div>
 <p class="muted" style="margin-top:1rem">Rien n’est enregistré : votre tracé reste sur votre appareil. Pour un entraînement complet, avec la copie et l’écriture de mémoire, découvrez <a href="ecriture-adulte.html">nos cahiers d’écriture</a>, aussi en <a href="ecriture-adulte.html">édition tablette</a>, et <a href="points-a-relier.html">le cahier enfant</a>.</p>
 </main>
-<script src="tracer.js?v=3" defer></script>
+<script src="paths-fr.js?v=2" defer></script>
+<script src="tracer.js?v=5" defer></script>
 <footer class="site"><div class="wrap cols">
   <div><strong>L’Atelier du Tracé</strong><p>Cahiers d’écriture et de dessin pour adultes, graphisme et points à relier pour enfants, à imprimer chez soi.</p></div>
   <div><strong>La boutique</strong><ul>

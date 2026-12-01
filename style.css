@@ -251,3 +251,4 @@ html{scroll-behavior:smooth}
 .res img{aspect-ratio:4/3;object-fit:cover;width:100%}
 @media (min-width:52rem){.res-grid .res:first-child img{aspect-ratio:2/1}}
 @media (max-width:51.99rem){.res-grid .res:first-child img{aspect-ratio:2/1}}
+.tr-note{margin:.6rem 0 0;color:var(--muted);font-size:.92rem}
