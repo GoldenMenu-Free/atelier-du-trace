@@ -183,8 +183,16 @@
     <p>Laissez votre adresse : les pages arrivent dans la minute, avec une lettre courte chaque lundi (un conseil, des pages à imprimer, les nouveaux cahiers). Désinscription en un clic.</p>
   </div>
   <div class="signup-form">
-    <a class="btn" data-lien="newsletter_fr" href="https://goldens-newsletter-eaf0a3.beehiiv.com/subscribe" target="_blank" rel="noopener">Recevoir les 7 pages</a>
-    <p class="signup-note">Vous indiquez votre adresse sur la page d’inscription de notre lettre (Beehiiv), puis les pages arrivent par e-mail.</p>
+    <form class="nl-form" data-source="accueil" hidden novalidate>
+      <label class="nl-label" for="nl-email-accueil">Votre adresse e-mail</label>
+      <div class="nl-row"><input id="nl-email-accueil" type="email" name="email" required autocomplete="email" placeholder="votre@adresse.fr"><button class="btn" type="submit">Recevoir les 7 pages</button></div>
+      <input class="nl-hp" type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
+      <p class="nl-msg" role="status" aria-live="polite"></p>
+    </form>
+    <div class="nl-fallback">
+      <a class="btn" data-lien="newsletter_fr" href="https://goldens-newsletter-eaf0a3.beehiiv.com/subscribe" target="_blank" rel="noopener">Recevoir les 7 pages</a>
+      <p class="signup-note">Vous indiquez votre adresse sur la page d’inscription de notre lettre (Beehiiv), puis les pages arrivent par e-mail.</p>
+    </div>
   </div>
 </section>
 <style>
@@ -192,6 +200,7 @@
 .signup h2{margin:0 0 .5rem;font-size:clamp(1.3rem,2.4vw,1.6rem)}
 .signup p{margin:0;color:var(--muted,#5a6680)}
 .signup-form{text-align:center}.signup-form .btn{font-size:1.05rem;padding:.85rem 1.6rem}.signup .signup-note{margin-top:.7rem;font-size:.85rem}
+.nl-label{display:block;font-weight:600;margin:0 0 .45rem;text-align:left;font-size:.95rem}.nl-row{display:flex;gap:.5rem;flex-wrap:wrap}.nl-row input{flex:1 1 13rem;min-width:0;font:inherit;padding:.8rem 1rem;border:1.5px solid #c9d6d0;border-radius:999px;background:#fff}.nl-row input:focus{outline:3px solid rgba(47,111,94,.25);border-color:#2f6f5e}.nl-row .btn{flex:0 0 auto}.nl-hp{position:absolute;left:-9999px;width:1px;height:1px;opacity:0}.nl-msg{margin:.6rem 0 0;text-align:left;font-size:.92rem;min-height:1.2em}.nl-msg.ok{color:#2f6f5e;font-weight:600}.nl-msg.err{color:#b8433a}.nl-form.done .nl-row{display:none}
 @media (max-width:46rem){.signup{grid-template-columns:1fr;padding:1.3rem}}
 </style>
 

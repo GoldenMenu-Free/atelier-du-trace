@@ -68,6 +68,15 @@ window.LIENS = {
 };
 
 /*
+  ===== INSCRIPTION DIRECTE À LA NEWSLETTER (formulaire sur le site) =====
+  Collez entre les guillemets l'adresse du relais Cloudflare (https://….workers.dev).
+  Tant qu'elle est vide, le formulaire reste caché et le bouton vers la page Beehiiv s'affiche.
+*/
+window.NEWSLETTER = {
+  relais_fr: ""
+};
+
+/*
   ===== MESURE D'AUDIENCE (Umami, sans cookie) =====
   Collez entre les guillemets le « Website ID » donné par cloud.umami.is.
   Tant qu'il est vide, aucune mesure n'est faite.
@@ -101,4 +110,40 @@ document.querySelectorAll("[data-lien]").forEach(function (a) {
     else if (/\.pdf$/i.test(href)) { nom = "pdf-" + href.split("/").pop().replace(/\.pdf$/i, ""); }
     if (nom) { window.umami.track(nom, { page: location.pathname }); }
   }, true);
+})();
+
+// Formulaire d'inscription : envoie l'adresse au relais, qui l'inscrit sur Beehiiv.
+(function () {
+  var relais = window.NEWSLETTER && window.NEWSLETTER.relais_fr;
+  if (!relais) { return; }
+  document.querySelectorAll(".nl-form").forEach(function (form) {
+    var fallback = form.parentNode.querySelector(".nl-fallback");
+    form.hidden = false;
+    if (fallback) { fallback.hidden = true; }
+    var msg = form.querySelector(".nl-msg"), btn = form.querySelector("button"), input = form.querySelector("input[name=email]");
+    function show(text, cls) { msg.textContent = text; msg.className = "nl-msg " + (cls || ""); }
+    function secours() {
+      if (fallback) { fallback.hidden = false; }
+      show("L’inscription n’a pas fonctionné. Utilisez le bouton ci-dessous, ou réessayez dans un instant.", "err");
+    }
+    form.addEventListener("submit", function (e) {
+      e.preventDefault();
+      var email = input.value.trim();
+      if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)) { show("Vérifiez votre adresse e-mail.", "err"); input.focus(); return; }
+      btn.disabled = true; show("Envoi…");
+      fetch(relais, { method: "POST", headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ email: email, website: form.querySelector(".nl-hp").value, source: form.dataset.source }) })
+        .then(function (r) { return r.json().then(function (d) { return { ok: r.ok && d.ok, d: d }; }); })
+        .then(function (res) {
+          btn.disabled = false;
+          if (res.ok) {
+            form.classList.add("done");
+            show("C’est noté ! Les pages arrivent par e-mail dans quelques minutes. Pensez à regarder dans les indésirables.", "ok");
+            if (window.umami) { window.umami.track("inscription-newsletter", { page: location.pathname }); }
+          } else if (res.d && res.d.error === "email") { show("Cette adresse ne semble pas valide.", "err"); }
+          else { secours(); }
+        })
+        .catch(function () { btn.disabled = false; secours(); });
+    });
+  });
 })();
