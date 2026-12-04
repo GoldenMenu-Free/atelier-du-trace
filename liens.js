@@ -35,9 +35,11 @@ window.LIENS = {
   cursive_lefty_en:    "https://payhip.com/b/lNoqB",
   pack_gaucher_enfant: "https://payhip.com/b/CXE5s",
   pack_gaucher_adulte: "https://payhip.com/b/eZ1cL",
-  fiche_gauchers:      "https://payhip.com/b/gaFJ5",
-  fiche_gauchers_en:   "https://payhip.com/b/mi5Lh",
-  fiche_crayon:        "https://payhip.com/b/whXR2",
+  // Fiches « Spécial gauchers » et « Bien tenir son crayon » : gratuites, téléchargées
+  // directement depuis le dossier telechargements/. Produits Payhip à retirer de la vente :
+  //   fiche_gauchers    https://payhip.com/b/gaFJ5
+  //   fiche_gauchers_en https://payhip.com/b/mi5Lh
+  //   fiche_crayon      https://payhip.com/b/whXR2
 
   cartes_voeux:        "https://payhip.com/b/D0Jh2",
   carte_voeux_enfant:  "https://payhip.com/b/6YI7W",
@@ -65,8 +67,38 @@ window.LIENS = {
   newsletter_en: "https://goldenmenu.substack.com/subscribe"    // your Substack page
 };
 
+/*
+  ===== MESURE D'AUDIENCE (Umami, sans cookie) =====
+  Collez entre les guillemets le « Website ID » donné par cloud.umami.is.
+  Tant qu'il est vide, aucune mesure n'est faite.
+*/
+window.STATS = {
+  umami_id: ""
+};
+
 document.querySelectorAll("[data-lien]").forEach(function (a) {
   var url = window.LIENS[a.dataset.lien];
   if (url) { a.href = url; }
   else if (a.hasAttribute("data-masquer")) { a.hidden = true; }
 });
+
+(function () {
+  var id = window.STATS.umami_id;
+  if (!id || /^localhost$|^127\./.test(location.hostname)) { return; }
+  var s = document.createElement("script");
+  s.defer = true;
+  s.src = "https://cloud.umami.is/script.js";
+  s.setAttribute("data-website-id", id);
+  document.head.appendChild(s);
+
+  // Compte les clics vers les boutiques (Payhip, Amazon), les newsletters et les PDF offerts
+  document.addEventListener("click", function (e) {
+    var a = e.target.closest && e.target.closest("a[href]");
+    if (!a || !window.umami) { return; }
+    var href = a.getAttribute("href");
+    var nom = null;
+    if (a.dataset.lien) { nom = "clic-" + a.dataset.lien; }
+    else if (/\.pdf$/i.test(href)) { nom = "pdf-" + href.split("/").pop().replace(/\.pdf$/i, ""); }
+    if (nom) { window.umami.track(nom, { page: location.pathname }); }
+  }, true);
+})();
