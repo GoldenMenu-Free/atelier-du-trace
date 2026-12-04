@@ -73,7 +73,7 @@ window.LIENS = {
   Tant qu'il est vide, aucune mesure n'est faite.
 */
 window.STATS = {
-  umami_id: ""
+  umami_id: "f9a9f6ad-1c7e-474c-bac1-ead553cf5867"
 };
 
 document.querySelectorAll("[data-lien]").forEach(function (a) {
