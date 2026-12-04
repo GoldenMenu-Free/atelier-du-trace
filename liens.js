@@ -35,11 +35,11 @@ window.LIENS = {
   cursive_lefty_en:    "https://payhip.com/b/lNoqB",
   pack_gaucher_enfant: "https://payhip.com/b/CXE5s",
   pack_gaucher_adulte: "https://payhip.com/b/eZ1cL",
-  // Fiches « Spécial gauchers » et « Bien tenir son crayon » : gratuites, téléchargées
-  // directement depuis le dossier telechargements/. Produits Payhip à retirer de la vente :
-  //   fiche_gauchers    https://payhip.com/b/gaFJ5
-  //   fiche_gauchers_en https://payhip.com/b/mi5Lh
-  //   fiche_crayon      https://payhip.com/b/whXR2
+  // Fiches gratuites (0 €) sur Payhip : elles amènent les visiteurs de la boutique vers le site.
+  // Sur le site, ces fiches se téléchargent directement depuis telechargements/.
+  fiche_gauchers:      "https://payhip.com/b/gaFJ5",
+  fiche_gauchers_en:   "https://payhip.com/b/mi5Lh",
+  fiche_crayon:        "https://payhip.com/b/whXR2",
 
   cartes_voeux:        "https://payhip.com/b/D0Jh2",
   carte_voeux_enfant:  "https://payhip.com/b/6YI7W",
