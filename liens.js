@@ -73,7 +73,7 @@ window.LIENS = {
   Tant qu'elle est vide, le formulaire reste caché et le bouton vers la page Beehiiv s'affiche.
 */
 window.NEWSLETTER = {
-  relais_fr: ""
+  relais_fr: "https://newsletter-atelier.atelier-du-trace.workers.dev/"
 };
 
 /*
