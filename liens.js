@@ -63,7 +63,7 @@ window.LIENS = {
   offert_en:     "https://payhip.com/b/D7xyk",
 
   // Newsletters
-  newsletter_fr: "https://goldens-newsletter-eaf0a3.beehiiv.com/subscribe",   // votre page Beehiiv
+  newsletter_fr: "https://latelierdutrace.beehiiv.com/subscribe",   // votre page Beehiiv
   newsletter_en: "https://goldenmenu.substack.com/subscribe"    // your Substack page
 };
 
