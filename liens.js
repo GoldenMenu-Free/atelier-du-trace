@@ -147,3 +147,12 @@ document.querySelectorAll("[data-lien]").forEach(function (a) {
     });
   });
 })();
+
+// Galerie des visuels produits : charge galerie.js sur les pages qui ont des fiches produits
+(function () {
+  var moi = document.currentScript;
+  if (!moi || !document.querySelector(".card > img")) { return; }
+  var s = document.createElement("script");
+  s.src = moi.src.replace(/liens\.js[^\/]*$/, "galerie.js?v=20261223");
+  document.body.appendChild(s);
+})();
