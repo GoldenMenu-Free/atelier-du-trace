@@ -71,7 +71,7 @@
 
   function fermer() { dlg.close(); }
 
-  document.querySelectorAll(".card > img").forEach(function (img) {
+  document.querySelectorAll("article.card > img").forEach(function (img) {
     var m = (img.getAttribute("src") || "").match(/^(.*?)([^\/]+)\.jpg$/);
     var extra = m && G[m[2]];
     if (!extra || typeof HTMLDialogElement !== "function") { return; }
