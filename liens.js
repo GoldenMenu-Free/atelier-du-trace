@@ -50,6 +50,9 @@ window.LIENS = {
 
   c2_tablette:         "https://payhip.com/b/0qTCl",
 
+  lettering:           "https://payhip.com/b/TczLh",
+  lettering_en:        "https://payhip.com/b/d6FqT",
+
   // Packs
   pack_ecriture:       "https://payhip.com/b/S0Mqy",
   pack_enfants:        "https://payhip.com/b/IeGXJ",
